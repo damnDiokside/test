@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личный список задач с сохранением в браузере.">
+  <meta name="theme-color" content="#f5f6fc">
+  <title>Мои задачи</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        План на день
+      </div>
+      <p id="storage-status" class="storage-status" role="status">Хранится на устройстве</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <h1>Мои задачи</h1>
+
+    <div class="dashboard">
+      <div class="task-panel">
+        <form id="task-form" novalidate>
+          <label for="task-input">Новая задача</label>
+          <div class="form-controls">
+            <input id="task-input" type="text" placeholder="Например, прочитать главу"
+              autocomplete="off" enterkeyhint="done" aria-describedby="task-error" required>
+            <button type="submit" class="add-button">
+              <span class="plus-icon" aria-hidden="true"></span>
+              Добавить
+            </button>
+          </div>
+          <p id="task-error" class="form-error" aria-live="polite"></p>
+        </form>
+
+        <section class="task-section" aria-labelledby="list-heading">
+          <h2 id="list-heading">Список задач</h2>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <p class="empty-title">Задач пока нет</p>
+            <p>Добавьте первое дело, чтобы начать.</p>
+          </div>
+          <ul id="task-list" class="task-list"></ul>
+        </section>
+      </div>
+
+      <section class="progress-panel" aria-labelledby="progress-heading">
+        <h2 id="progress-heading">Прогресс</h2>
+        <p id="progress-percent" class="progress-percent" aria-hidden="true">0%</p>
+        <progress id="task-progress" value="0" max="100" aria-label="Доля выполненных задач"></progress>
+        <p id="progress-summary" class="progress-summary" role="status">Выполнено 0 из 0</p>
+      </section>
+    </div>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task-label">
+        <input class="task-checkbox" type="checkbox">
+        <span class="task-text"></span>
+      </label>
+      <button class="delete-button" type="button">Удалить</button>
+    </li>
+  </template>
+</body>
+</html>
